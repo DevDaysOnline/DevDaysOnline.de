@@ -4,7 +4,7 @@
 
   <div class="dev-card">
         <div class="logo" :title="`Bild von ${speaker.name}`">
-          <img class="rounded-image" :src="speaker.image || ''" />
+          <img class="rounded-image" :src="speaker.imageThumb || ''" :srcset="speaker.imageThumb ? `${speaker.imageThumb} 1x, ${speaker.imageThumb2x} 2x` : undefined" width="180" height="180" />
         </div>
         <div class="text">
           <router-link :to="speaker.path">

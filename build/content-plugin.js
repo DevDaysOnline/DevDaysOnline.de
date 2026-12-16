@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import matter from 'gray-matter'
+import sharp from 'sharp'
 import MarkdownIt from 'markdown-it'
 import anchor from 'markdown-it-anchor'
 import GithubSlugger from 'github-slugger'
@@ -58,14 +59,23 @@ function publicImage(entry, value) {
 }
 
 const imageFiles = new Map()
+const thumbFiles = new Map()
 
 function load() {
   imageFiles.clear()
+  thumbFiles.clear()
   const images = (entry, value) => {
     const img = publicImage(entry, value)
     if (!img) return undefined
     imageFiles.set(img.rel, img.abs)
     return img.url
+  }
+  const thumb = (entry, value, size) => {
+    const img = publicImage(entry, value)
+    if (!img) return undefined
+    const rel = `${img.rel.slice(0, -path.extname(img.rel).length)}-${size}x${size}.jpg`
+    thumbFiles.set(rel, { abs: img.abs, size })
+    return `/${rel}`
   }
 
   const blogPosts = listMarkdown(path.join(root, 'blog'), true).map((file) => {
@@ -94,6 +104,8 @@ function load() {
       slug: e.data.slug,
       path: `/speaker/${e.data.slug}/`,
       image: images(e, e.data.image),
+      imageThumb: thumb(e, e.data.image, 180),
+      imageThumb2x: thumb(e, e.data.image, 360),
       description: e.data.description,
       content: e.html,
       sessionSlugs: e.data.sessions || []
@@ -170,9 +182,18 @@ export default function contentPlugin() {
         `export const sponsors = ${JSON.stringify(data.sponsors)};`
       ].join('\n')
     },
-    generateBundle() {
+    async generateBundle() {
       for (const [rel, abs] of imageFiles) {
         this.emitFile({ type: 'asset', fileName: rel, source: fs.readFileSync(abs) })
+      }
+      for (const [rel, { abs, size }] of thumbFiles) {
+        const source = await sharp(abs)
+          .rotate()
+          .resize(size, size, { fit: 'cover', position: 'centre' })
+          .flatten({ background: '#ffffff' })
+          .jpeg({ quality: 75 })
+          .toBuffer()
+        this.emitFile({ type: 'asset', fileName: rel, source })
       }
     }
   }

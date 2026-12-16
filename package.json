@@ -22,6 +22,7 @@
     "gray-matter": "^4.0.3",
     "markdown-it": "^15.1.0",
     "markdown-it-anchor": "^10.1.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.4",
     "vite-ssg": "^29.1.0"

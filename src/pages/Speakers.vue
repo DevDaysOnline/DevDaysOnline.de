@@ -4,7 +4,7 @@
     <div v-for="node in speakers" :key="node.path">
       <div class="dev-card">
         <div class="logo" :title="`Bild von ${node.name}`">
-          <img class="rounded-image" :src="node.image || ''" />
+          <img class="rounded-image" :src="node.imageThumb || ''" :srcset="node.imageThumb ? `${node.imageThumb} 1x, ${node.imageThumb2x} 2x` : undefined" width="180" height="180" />
         </div>
         <div class="text">
           <router-link :to="node.path">
