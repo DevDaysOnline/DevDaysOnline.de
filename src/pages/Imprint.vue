@@ -66,9 +66,11 @@
 </template>
 
 <script>
+import { useHead } from '@unhead/vue'
+
 export default {
-  metaInfo: {
-    title: "Impressum"
+  setup() {
+    useHead({ title: 'Impressum' })
   }
 };
 </script>

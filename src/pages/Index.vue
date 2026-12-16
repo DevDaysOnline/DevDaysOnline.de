@@ -21,7 +21,7 @@
     </p>
     <p>
       Alle Einnahmen der <b>dev-days-online</b> kommen den Veranstaltern der Konferenzen zu Gute, da in der Vorbereitung nicht unerheblich kosten angefallen sind. Wenn Du selber auch helfen willst. Dann schaue
-      <g-link to="/support/">hier nach wie</g-link>.
+      <router-link to="/support/">hier nach wie</router-link>.
     </p>
 
     <div v-if="false" class="stream">
@@ -43,7 +43,7 @@
 
     </div>
 
-    <div v-for="{ node } in $page.allBlogPost.edges" :key="node._id">
+    <div v-for="node in blogPosts" :key="node.path">
       <h2 v-html="node.date" />
       <div class="session">
         <router-link :to="node.path">
@@ -57,26 +57,14 @@
   </Layout>
 </template>
 
-<page-query>
-  query Home ($page: Int) {
-    allBlogPost (page: $page) {
-      edges {
-        node {
-          id
-          title
-          date (format: "DD.MM.YYYY")
-          description
-          path
-        }
-      }
-    }
-  }
-</page-query>
-
 <script>
+import { useHead } from '@unhead/vue'
+import { blogPostsNewestFirst as blogPosts } from '@/services/content.js'
+
 export default {
-  metaInfo: {
-    title: "Startseite"
+  setup() {
+    useHead({ title: 'Startseite' })
+    return { blogPosts }
   }
 };
 </script>

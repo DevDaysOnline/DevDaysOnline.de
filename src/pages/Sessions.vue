@@ -1,7 +1,7 @@
 <template>
   <Layout>
     <h1 class="dev-card">Sessions</h1>
-    <div v-for="{ node } in $page.allSession.edges" :key="node._id">
+    <div v-for="node in sessions" :key="node.path">
       <router-link :to="node.path">
         <h2 v-html="node.title" />
       </router-link>
@@ -14,25 +14,14 @@
   </Layout>
 </template>
 
-<page-query>
-  query Home ($page: Int) {
-    allSession (page: $page, sortBy: "slug", order: ASC) {
-      edges {
-        node {
-          id
-          title
-          path
-          description
-        }
-      }
-    }
-  }
-</page-query>
-
 <script>
+import { useHead } from '@unhead/vue'
+import { sessionsBySlug as sessions } from '@/services/content.js'
+
 export default {
-  metaInfo: {
-    title: "Sessions"
+  setup() {
+    useHead({ title: 'Sessions' })
+    return { sessions }
   }
 };
 </script>

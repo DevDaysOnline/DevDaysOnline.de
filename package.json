@@ -1,18 +1,29 @@
 {
   "name": "devdays-website",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "build": "gridsome build",
-    "develop": "gridsome develop",
-    "explore": "gridsome explore"
+    "build": "vite-ssg build",
+    "dev": "vite",
+    "preview": "vite preview"
   },
   "dependencies": {
-    "@gridsome/source-filesystem": "^0.6.2",
-    "@gridsome/transformer-remark": "^0.6.4",
-    "core-js": "^3.51.0",
-    "gridsome": "^0.7.0"
+    "@unhead/vue": "^3.5.5",
+    "vue": "^3.5.47",
+    "vue-router": "^5.7.1"
   },
   "devDependencies": {
-    "gridsome-plugin-tailwindcss": "^2.2.43"
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "github-slugger": "^2.0.0",
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^15.1.0",
+    "markdown-it-anchor": "^10.1.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.4",
+    "vite-ssg": "^29.1.0"
   }
 }

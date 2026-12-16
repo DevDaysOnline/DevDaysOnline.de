@@ -55,13 +55,15 @@
 
 
 <script>
-import PayPal from "~/components/PayPal202004.vue";
+import { useHead } from '@unhead/vue'
+import PayPal from '@/components/PayPal202004.vue'
+
 export default {
   components: {
     PayPal
   },
-  metaInfo: {
-    title: "Unterstützen"
+  setup() {
+    useHead({ title: 'Unterstützen' })
   }
 };
 </script>
