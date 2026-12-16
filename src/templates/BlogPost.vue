@@ -1,40 +1,31 @@
 <template>
   <Layout>
-    <h1>{{ $page.blogPost.title }}</h1>
+    <h1>{{ post.title }}</h1>
 
-    <div v-html="$page.blogPost.content"></div>
+    <div v-html="post.content"></div>
   </Layout>
 </template>
 
-<page-query>
-query BlogPost ($path: String) {
-  blogPost (path: $path) {
-    title
-    path
-    slug
-    datetime: date (format: "DD.MM.YYYY")
-    content
-    description
-  }
-}
-</page-query>
-
 <script>
-import { getDescription } from '~/services/helper.js';
+import { useHead } from '@unhead/vue'
+import { useRoute } from 'vue-router'
+import { blogPosts } from 'virtual:content'
+import { findBySlug } from '@/services/content.js'
+import { getDescription } from '@/services/helper.js';
 
 export default {
-  metaInfo() {
-    const post = this.$page.blogPost;
-    return {
+  setup() {
+    const post = findBySlug(blogPosts, useRoute().params.slug)
+    useHead({
       title: post.title,
       meta: [
-        { 
+        {
           name: 'description',
-          const: getDescription(post.description, post.content)
+          content: getDescription(post.description, post.content)
         }
       ]
-
-    };
+    })
+    return { post }
   }
 };
 </script>

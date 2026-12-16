@@ -6,12 +6,12 @@
     <div v-for="date in dates" :key="date">
       <h2>{{ date }}</h2>
       <table>
-    <tr v-for="session in sessions(date)" :key="session._id">
-          <td valign="top">{{ session.time }}<td>
+    <tr v-for="session in sessions(date)" :key="session.path">
+          <td valign="top">{{ session.time }}</td>
          <td> <router-link :to="session.path">
            <b>{{ session. title }}</b><br/>
-        <span v-for="(speaker, index) in session.speakers" :key="speaker._id">
-          <router-link :to="speaker.path" v-html="speaker.name" />
+        <span v-for="(speaker, index) in session.speakers" :key="speaker.path">
+          <router-link :to="speaker.path"><span v-html="speaker.name" /></router-link>
           <span v-if="index !== (session.speakers.length - 1)">, </span>
         </span>
       </router-link></td>
@@ -23,30 +23,9 @@
   </Layout>
 </template>
 
-<page-query>
-  query Home ($page: Int) {
-    allSession (page: $page, sortBy: "date", order: ASC) {
-      edges {
-        node {
-          id
-          title
-          path,
-          slug,
-          date: date (format: "DD.MM.YYYY")
-          time: date (format: "HH:mm")
-          speakers {
-            sex
-            slug
-            path
-            name
-          }
-        }
-      }
-    }
-  }
-</page-query>
-
 <script>
+import { useHead } from '@unhead/vue'
+import { sessionsByDate } from '@/services/content.js'
 
 function arrayUniqueFilter(value, index, self) {
   if (value === undefined) {
@@ -55,25 +34,19 @@ function arrayUniqueFilter(value, index, self) {
 
   return self.indexOf(value) === index;
 }
+
 export default {
-  metaInfo: {
-    title: "Zeitplan"
+  setup() {
+    useHead({ title: 'Zeitplan' })
+    const dates = sessionsByDate
+      .map(s => s.date)
+      .filter(arrayUniqueFilter);
+    return { dates }
   },
   methods: {
     sessions(date) {
-      return this.$page.allSession.edges
-        .map(s=>s.node)
-        .filter(s=> s.date === date);
+      return sessionsByDate.filter(s => s.date === date);
     }
-
-  },
-  computed: {
-    dates() {
-      return this.$page.allSession.edges
-        .map(s=>s.node)
-        .map(s=>s.date)
-        .filter(arrayUniqueFilter);
-    },
   }
 };
 </script>

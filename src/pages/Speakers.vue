@@ -1,10 +1,10 @@
 <template>
   <Layout>
     <h1>Sprecherinnen und Sprecher</h1>
-    <div v-for="{ node } in $page.allSpeaker.edges" :key="node._id">
+    <div v-for="node in speakers" :key="node.path">
       <div class="dev-card">
         <div class="logo" :title="`Bild von ${node.name}`">
-          <g-image class="rounded-image" :src="node.image || ''" immediate="true" />
+          <img class="rounded-image" :src="node.imageThumb || ''" :srcset="node.imageThumb ? `${node.imageThumb} 1x, ${node.imageThumb2x} 2x` : undefined" width="180" height="180" />
         </div>
         <div class="text">
           <router-link :to="node.path">
@@ -27,31 +27,14 @@
   </Layout>
 </template>
 
-<page-query>
-  query Home ($page: Int) {
-    allSpeaker (page: $page, sortBy: "slug", order: ASC) {
-      edges {
-        node {
-          id
-          name
-          path,
-          image  (width: 180, height: 180, quality: 75, fit: cover),
-          description,
-          sessions {
-            slug
-            title,
-            path
-          }
-    
-        }
-      }
-    }
-  }
-</page-query>
 <script>
+import { useHead } from '@unhead/vue'
+import { speakersBySlug as speakers } from '@/services/content.js'
+
 export default {
-  metaInfo: {
-    title: "Sprecher/innen"
+  setup() {
+    useHead({ title: 'Sprecher/innen' })
+    return { speakers }
   }
 };
 </script>

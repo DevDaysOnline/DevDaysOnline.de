@@ -2,7 +2,7 @@
   <div>
     <div class="dev-card">
       <div class="logo" :title="`Logo von ${name}`">
-        <g-image :src="image" immediate="true" />
+        <img :src="image" />
       </div>
       <div class="text">
         <h2 v-html="name" />

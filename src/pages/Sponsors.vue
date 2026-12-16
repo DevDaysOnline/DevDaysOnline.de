@@ -1,36 +1,24 @@
 <template>
   <Layout>
     <h1>Sponsoren</h1>
-    <div v-for="{ node } in $page.allSponsor.edges" :key="node._id">
+    <div v-for="node in sponsors" :key="node.slug">
       <Sponsor :name="node.name" :image="node.image" :content="node.content" :url="node.url" />
     </div>
   </Layout>
 </template>
 
-<page-query>
-  query Home ($page: Int) {
-    allSponsor (page: $page, sortBy: "slug", order: ASC) {
-      edges {
-        node {
-          id
-          image
-          url
-          name
-          content
-          path    
-        }
-      }
-    }
-  }
-</page-query>
 <script>
+import { useHead } from '@unhead/vue'
 import Sponsor from '@/components/Sponsor.vue'
+import { sponsorsBySlug as sponsors } from '@/services/content.js'
+
 export default {
   components: {
     Sponsor
   },
-  metaInfo: {
-    title: "Sponsoren"
+  setup() {
+    useHead({ title: 'Sponsoren' })
+    return { sponsors }
   }
 };
 </script>
